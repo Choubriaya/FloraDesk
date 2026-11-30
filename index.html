@@ -1,14 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk — Inventaire Pépinière</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-50 text-gray-800">
-    <header class="border-b border-gray-200 bg-white">
 
+<body class="bg-gray-50 text-gray-800">
+    <header class="border-b border-gray-400 bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 md:flex-row md:items-center md:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">FloraDesk</h1>
+                <p class="text-md text-gray-500 mb-2">Gestion d'inventaire & météo pépinière</p>
+            </div>
+
+            <nav aria-label="Navigation principale" class="flex flex-wrap gap-2 text-lg font-medium">
+                <a href="#section-kpis" class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">KPIs</a>
+                <a href="#section-meteo" class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">Météo</a>
+                <a href="#section-inventeire"class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">Inventaire</a>
+                <a href="#section-ajout" class="rounded-lg bg-green-700 px-3.5 py-2 text-white hover:bg-green-800">+ Ajouter</a>
+            </nav>
+        </div>
     </header>
 </body>
+
 </html>
