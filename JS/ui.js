@@ -1,0 +1,76 @@
+const plantsGrid = document.querySelector('plants-grid')
+const inventoryCount = document.querySelector('inventory-count')
+
+const dialog = document.querySelector('plant-dialog')
+const form = document.querySelector('plant-form')
+export const btnAdd = document.querySelector('btn-ajt-plant')
+export const btnClose = document.querySelector('btnferm-dialog')
+export const btnCancel = document.querySelector('cancel-dialog-btn')
+
+const nameInput =document.querySelector('nom-plante')
+const scicNameInput =document.querySelector('scientific-nom')
+const categInput=document.querySelector('category')
+const exposureInput =document.querySelector('exposure')
+const imgInput =document.querySelector('image-url')
+const quantityInput = document.querySelector('quantity')
+const priceInput = document.querySelector('prix')
+
+
+export function afficherPlants(plants) {
+inventoryCount.textContent = `${plants.length} plante(s) affichée(s) sur ${plants.length}`
+plantsGrid.textContent = ''
+
+plants.forEach(plant => {
+   const card = document.createElement('article');
+        card.className = 'rounded-xl border border-gray-200 bg-white'
+
+        const img = document.createElement('img')
+        img.src = plant.image
+        img.alt = plant.name
+        img.className = 'h-40 w-full object-cover'
+
+        const bodyCard = document.createElement('div')
+        bodyCard.className = 'p-4'
+
+        const title = document.createElement('h3')
+        title.className = 'text-lg font-bold text-gray-900'
+        title.textContent = plant.name
+
+        const sciName = document.createElement('p')
+        sciName.className = 'text-xs italic text-gray-500'
+        sciName.textContent = plant.scientificName
+
+        const category = document.createElement('p')
+        category.className = 'mt-2 text-sm text-gray-600'
+        category.textContent = `Catégorie : ${plant.category}`
+
+        const exposition = document.createElement('p')
+        exposition.className = 'text-sm text-gray-600'
+        exposition.textContent = `Exposition : ${plant.exposition}`
+
+        const watering = document.createElement('p')
+        watering.className = 'text-sm text-gray-600'
+        watering.textContent = `Arrosage : ${plant.watering}`
+
+        const stockPrice = document.createElement('p')
+        stockPrice.className = 'mt-2 text-sm font-semibold text-gray-900'
+        stockPrice.textContent = `Stock : ${plant.quantity} — ${plant.price} DH`
+
+        bodyCard.append(title, sciName, category, exposition, watering, stockPrice)
+        card.append(img, bodyCard)
+        plantsGrid.append(card)
+})
+
+}
+
+
+export function openModal(){
+    form.reset()
+    dialog.showModal()
+}
+
+export function closeModal(){
+    dialog.close()
+}
+
+
