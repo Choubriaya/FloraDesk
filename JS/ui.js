@@ -1,20 +1,21 @@
-const plantsGrid = document.querySelector('plants-grid')
-const inventoryCount = document.querySelector('inventory-count')
+const plantsGrid = document.querySelector('#plants-grid')
+const inventoryCount = document.querySelector('#inventory-count')
 
-const dialog = document.querySelector('plant-dialog')
-const form = document.querySelector('plant-form')
-export const btnAdd = document.querySelector('btn-ajt-plant')
-export const btnClose = document.querySelector('btnferm-dialog')
-export const btnCancel = document.querySelector('cancel-dialog-btn')
+const dialog = document.querySelector('#plant-dialog')
+export const formplant = document.querySelector('#plant-form')
+export const btnAdd = document.querySelector('#btn-ajt-plant')
+export const btnClose = document.querySelector('#btnferm-dialog')
+export const btnCancel = document.querySelector('#cancel-dialog-btn')
 
-const nameInput =document.querySelector('nom-plante')
-const scicNameInput =document.querySelector('scientific-nom')
-const categInput=document.querySelector('category')
-const exposureInput =document.querySelector('exposure')
-const imgInput =document.querySelector('image-url')
-const quantityInput = document.querySelector('quantity')
-const priceInput = document.querySelector('prix')
-
+export const btnDialogSubmit = document.querySelector('#btn-dialog-submit')
+const nameInput =document.querySelector('#nom-plante')
+const scicNameInput =document.querySelector('#scientific-nom')
+const categInput=document.querySelector('#category')
+const exposureInput =document.querySelector('#exposure')
+const imgInput =document.querySelector('#image-url')
+const quantityInput = document.querySelector('#quantity')
+const priceInput = document.querySelector('#prix')
+const wateringInput = document.querySelector('#watering')
 
 export function afficherPlants(plants) {
 inventoryCount.textContent = `${plants.length} plante(s) affichée(s) sur ${plants.length}`
@@ -65,7 +66,7 @@ plants.forEach(plant => {
 
 
 export function openModal(){
-    form.reset()
+    formplant.reset()
     dialog.showModal()
 }
 
@@ -74,3 +75,22 @@ export function closeModal(){
 }
 
 
+function NextPlantId(plants){
+    const nextNumber = plants.length+1
+    return `plt-${String(nextNumber).padStart("3,'0'")}`
+}
+
+
+export function AjoutPlant(plants) {
+    return {
+        id : NextPlantId(plants),
+        name: nameInput.value.trim(),
+        scientificName:scicNameInput.value.trim(),
+        category: categInput.value,
+        exposition: exposureInput.value.trim(),
+        watering: wateringInput.value ,
+        quantity: Number(quantityInput.value),
+        price: Number(priceInput.value),
+        image: imgInput.value.trim()
+    };
+}

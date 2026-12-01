@@ -23,7 +23,7 @@
                 <a href="#section-meteo" class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">Météo</a>
                 <a href="#section-inventaire"
                     class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">Inventaire</a>
-                </nav>
+            </nav>
         </div>
     </header>
     <main class="mx-auto max-w-7xl px-4 py-6">
@@ -132,31 +132,27 @@
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <h2 class="text-xl font-bold text-gray-900">Inventaire</h2>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button"
-                        id="btn-csv" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                    <button type="button" id="btn-csv"
+                        class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
                         Exporter en CSV
                     </button>
 
-                    <button type="button"
-                       id="btn-ajt-plant" class="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800">
+                    <button type="button" id="btn-ajt-plant"
+                        class="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800">
                         + Ajouter une plante
                     </button>
                 </div>
             </div>
-           <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
                     <label for="search-input" class="block text-sm font-medium text-gray-700">Rechercher</label>
-                    <input
-                        id="search-input"
-                        type="search"
-                        placeholder="Nom commun ou scientifique"
+                    <input id="search-input" type="search" placeholder="Nom commun ou scientifique"
                         class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                 </div>
 
                 <div>
                     <label for="filter-catg" class="block text-sm font-medium text-gray-700">Catégorie</label>
-                    <select
-                        id="filter-catg"
+                    <select id="filter-catg"
                         class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                         <option value="all">Toutes les catégories</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -167,10 +163,9 @@
                 </div>
 
 
-            <div>
+                <div>
                     <label for="filtre-select" class="block text-sm font-medium text-gray-700">Trier par</label>
-                    <select
-                        id="filtre-select"
+                    <select id="filtre-select"
                         class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                         <option value="price-desc">Prix décroissant</option>
                         <option value="price-asc">Prix croissant</option>
@@ -189,13 +184,10 @@
         </section>
     </main>
 
- <dialog id="plant-dialog" class="m-auto w-full max-w-xl rounded-xl border border-gray-200 bg-white p-0 shadow-lg">
+    <dialog id="plant-dialog" class="m-auto w-full max-w-xl rounded-xl border border-gray-200 bg-white p-0 shadow-lg">
         <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
             <h2 class="text-lg font-bold text-gray-900">Ajouter une plante</h2>
-            <button
-                type="button"
-                id="btnferm-dialog"
-                aria-label="Fermer la fenêtre"
+            <button type="button" id="btnferm-dialog" aria-label="Fermer la fenêtre"
                 class="rounded-lg px-2.5 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"> ✕
             </button>
         </div>
@@ -204,34 +196,23 @@
             <input type="hidden" id="plant-id" name="id">
             <div>
                 <label for="nom-plante" class="block text-sm font-medium text-gray-700">Nom commun *</label>
-                <input
-                    id="nom-plante"
-                    name="nom-plante"
-                    type="text"
-                    placeholder="Ex. Menthe Verte"
+                <input id="nom-plante" name="nom-plante" type="text" placeholder="Ex. Menthe Verte"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                 <p class="mt-1 min-h-4 text-xs text-red-600"></p>
             </div>
 
             <div>
                 <label for="scientific-nom" class="block text-sm font-medium text-gray-700">Nom scientifique *</label>
-                <input
-                    id="scientific-nom"
-                    name="scientificName"
-                    type="text"
-                    placeholder="Ex. Mentha spicata"
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none"
-                />
+                <input id="scientific-nom" name="scientificName" type="text" placeholder="Ex. Mentha spicata"
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none" />
                 <p class="mt-1 min-h-4 text-xs text-red-600"></p>
             </div>
 
             <div>
                 <label for="category" class="block text-sm font-medium text-gray-700">Catégorie *</label>
-                <select
-                    id="category"
-                    name="category"
+                <select id="category" name="category"
                     class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                      <option value="">Choisir...</option>
+                    <option value="">Choisir...</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
@@ -242,62 +223,55 @@
 
             <div>
                 <label for="exposure" class="block text-sm font-medium text-gray-700">Exposition *</label>
-                <input
-                    id="exposure"
-                    name="exposure"
-                    type="text"
-                    placeholder="Ex. Plein soleil"
+                <input id="exposure" name="exposure" type="text" placeholder="Ex. Plein soleil"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                 <p class="mt-1 min-h-4 text-xs text-red-600"></p>
             </div>
 
             <div>
                 <label for="quantity" class="block text-sm font-medium text-gray-700">Quantité *</label>
-                <input
-                    id="quantity"
-                    name="quantity"
-                    type="number"
-                    placeholder="Ex. 8"
+                <input id="quantity" name="quantity" type="number" placeholder="Ex. 8"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                 <p class="mt-1 min-h-4 text-xs text-red-600"></p>
             </div>
 
+
+            <div>
+                <label for="watering" class="block text-sm font-medium text-gray-700">Arrosage</label>
+                <select id="watering" name="watering"
+                    class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-gray-600 focus:outline-none">
+                    <option value="">Choisir...</option>
+                    <option value="Faible">Faible</option>
+                    <option value="Modéré">Modéré</option>
+                    <option value="Fréquent">Fréquent</option>
+                </select>
+            </div>
+
             <div>
                 <label for="prix" class="block text-sm font-medium text-gray-700">Prix unitaire (DH) *</label>
-                <input
-                    id="prix"
-                    name="priceDh"
-                    type="number"
-                    placeholder="Ex. 15"
+                <input id="prix" name="priceDh" type="number" placeholder="Ex. 15"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                 <p id="error-price-dh" aria-live="polite" class="mt-1 min-h-4 text-xs text-red-600"></p>
             </div>
 
             <div class="sm:col-span-2">
                 <label for="image-url" class="block text-sm font-medium text-gray-700">URL image (optionnelle)</label>
-                <input
-                    id="image-url"
-                    name="imageUrl"
-                    type="url"
-                    placeholder="https://..."
+                <input id="image-url" name="imageUrl" type="url" placeholder="https://..."
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
                 <p id="error-image-url" aria-live="polite" class="mt-1 min-h-4 text-xs text-red-600"></p>
             </div>
 
             <div class="flex justify-end gap-2 pt-2 sm:col-span-2">
-                <button
-                    type="button"
-                    id="cancel-dialog-btn"
+                <button type="button" id="cancel-dialog-btn"
                     class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
                     Annuler
                 </button>
-                <button
-                    type="submit"
-                    id="btn-dialog-submit"
+                <button type="submit" id="btn-dialog-submit"
                     class="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800">
                     Enregistrer
                 </button>
             </div>
+
         </form>
     </dialog>
 
