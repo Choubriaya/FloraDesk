@@ -1,5 +1,6 @@
 import * as api from './api.js'
 import * as ui from './ui.js'
+import * as val from './validation.js'
 
 let plantsList =[]
 
@@ -23,3 +24,4 @@ ui.formplant.addEventListener('submit',function(e){
 
 
 init()
+
