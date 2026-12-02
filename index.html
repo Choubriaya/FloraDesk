@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk — Inventaire Pépinière</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script type="module" src="./JS/main.js"></script>
 </head>
@@ -198,14 +199,14 @@
                 <label for="nom-plante" class="block text-sm font-medium text-gray-700">Nom commun *</label>
                 <input id="nom-plante" name="nom-plante" type="text" placeholder="Ex. Menthe Verte"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div>
                 <label for="scientific-nom" class="block text-sm font-medium text-gray-700">Nom scientifique *</label>
                 <input id="scientific-nom" name="scientificName" type="text" placeholder="Ex. Mentha spicata"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none" />
-                <p class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div>
@@ -218,21 +219,21 @@
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
                 </select>
-                <p class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div>
                 <label for="exposure" class="block text-sm font-medium text-gray-700">Exposition *</label>
                 <input id="exposure" name="exposure" type="text" placeholder="Ex. Plein soleil"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div>
                 <label for="quantity" class="block text-sm font-medium text-gray-700">Quantité *</label>
                 <input id="quantity" name="quantity" type="number" placeholder="Ex. 8"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
 
@@ -245,20 +246,21 @@
                     <option value="Modéré">Modéré</option>
                     <option value="Fréquent">Fréquent</option>
                 </select>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div>
                 <label for="prix" class="block text-sm font-medium text-gray-700">Prix unitaire (DH) *</label>
                 <input id="prix" name="priceDh" type="number" placeholder="Ex. 15"
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p id="error-price-dh" aria-live="polite" class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div class="sm:col-span-2">
                 <label for="image-url" class="block text-sm font-medium text-gray-700">URL image (optionnelle)</label>
                 <input id="image-url" name="imageUrl" type="url" placeholder="https://..."
                     class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p id="error-image-url" aria-live="polite" class="mt-1 min-h-4 text-xs text-red-600"></p>
+                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
             </div>
 
             <div class="flex justify-end gap-2 pt-2 sm:col-span-2">

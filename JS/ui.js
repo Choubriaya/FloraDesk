@@ -1,4 +1,4 @@
-const plantsGrid = document.querySelector('#plants-grid')
+export const plantsGrid = document.querySelector('#plants-grid')
 const inventoryCount = document.querySelector('#inventory-count')
 
 const dialog = document.querySelector('#plant-dialog')
@@ -8,21 +8,21 @@ export const btnClose = document.querySelector('#btnferm-dialog')
 export const btnCancel = document.querySelector('#cancel-dialog-btn')
 
 export const btnDialogSubmit = document.querySelector('#btn-dialog-submit')
-const nameInput =document.querySelector('#nom-plante')
-const scicNameInput =document.querySelector('#scientific-nom')
-const categInput=document.querySelector('#category')
-const exposureInput =document.querySelector('#exposure')
-const imgInput =document.querySelector('#image-url')
+const nameInput = document.querySelector('#nom-plante')
+const scicNameInput = document.querySelector('#scientific-nom')
+const categInput = document.querySelector('#category')
+const exposureInput = document.querySelector('#exposure')
+const imgInput = document.querySelector('#image-url')
 const quantityInput = document.querySelector('#quantity')
 const priceInput = document.querySelector('#prix')
 const wateringInput = document.querySelector('#watering')
 
 export function afficherPlants(plants) {
-inventoryCount.textContent = `${plants.length} plante(s) affichée(s) sur ${plants.length}`
-plantsGrid.textContent = ''
+    inventoryCount.textContent = `${plants.length} plante(s) affichée(s) sur ${plants.length}`
+    plantsGrid.textContent = ''
 
-plants.forEach(plant => {
-   const card = document.createElement('article');
+    plants.forEach(plant => {
+        const card = document.createElement('article');
         card.className = 'rounded-xl border border-gray-200 bg-white'
 
         const img = document.createElement('img')
@@ -57,40 +57,59 @@ plants.forEach(plant => {
         stockPrice.className = 'mt-2 text-sm font-semibold text-gray-900'
         stockPrice.textContent = `Stock : ${plant.quantity} — ${plant.price} DH`
 
-        bodyCard.append(title, sciName, category, exposition, watering, stockPrice)
+       const buttons = document.createElement('div')
+buttons.className = 'flex justify-between gap-3 mt-3'
+    
+const btnModifier = document.createElement('button')
+btnModifier.textContent = 'Modifier'
+btnModifier.dataset.id = plant.id
+btnModifier.className = 'btn-modifier text-green-600 hover:underline text-sm font-semibold'
+
+const btnSupprimer = document.createElement('button')
+btnSupprimer.textContent = 'Supprimer'
+btnSupprimer.dataset.id = plant.id
+btnSupprimer.className = 'btn-supprimer text-red-600 hover:underline text-sm font-semibold'
+
+buttons.append(btnModifier, btnSupprimer)
+
+
+        bodyCard.append(title, sciName, category, exposition, watering, stockPrice,buttons)
         card.append(img, bodyCard)
         plantsGrid.append(card)
-})
+
+    })
 
 }
 
 
-export function openModal(){
+export function openModal() {
     formplant.reset()
     dialog.showModal()
 }
 
-export function closeModal(){
+export function closeModal() {
     dialog.close()
 }
 
 
-function NextPlantId(plants){
-    const nextNumber = plants.length+1
+function NextPlantId(plants) {
+    const nextNumber = plants.length + 1
     return `plt-${String(nextNumber).padStart("3,'0'")}`
 }
 
 
 export function AjoutPlant(plants) {
     return {
-        id : NextPlantId(plants),
+        id: NextPlantId(plants),
         name: nameInput.value.trim(),
-        scientificName:scicNameInput.value.trim(),
+        scientificName: scicNameInput.value.trim(),
         category: categInput.value,
         exposition: exposureInput.value.trim(),
-        watering: wateringInput.value ,
+        watering: wateringInput.value,
         quantity: Number(quantityInput.value),
         price: Number(priceInput.value),
         image: imgInput.value.trim()
     };
 }
+
+

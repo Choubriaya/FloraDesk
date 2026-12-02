@@ -16,12 +16,28 @@ ui.btnCancel.addEventListener('click',ui.closeModal)
 
 ui.formplant.addEventListener('submit',function(e){
     e.preventDefault()
+    if(!val.validation()){
+        return
+    }
     const nouvPlante = ui.AjoutPlant(plantsList)
      plantsList.push(nouvPlante)
      ui.afficherPlants(plantsList)
      ui.closeModal()
 })
-
-
 init()
 
+
+ui.plantsGrid.addEventListener('click', function(e) {
+
+    if (e.target.classList.contains('btn-supprimer')) {
+
+        const id = e.target.dataset.id
+
+        plantsList = plantsList.filter(function(plant) {
+            return plant.id !== id
+        })
+
+        ui.afficherPlants(plantsList)
+    }
+
+})

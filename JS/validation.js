@@ -1,77 +1,112 @@
-const REGEX = {
-    name: /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9 '-]{3,30}$/,
-    scientificName: /^[A-Z][a-z]+ [a-z]+$/,
-    exposition: /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]{2,39}$/,
-    category: /^(Plante d'intérieur|Aromatique|Arbre fruitier|Succulente)$/,
-    watering: /^(Faible|Modéré|Fréquent)$/,
-    quantity: /^\d+$/,
-    image: /^https?:\/\/\S+$/
+
+
+const nameInput = document.querySelector('#nom-plante')
+const scicNameInput = document.querySelector('#scientific-nom')
+const categInput = document.querySelector('#category')
+const exposureInput = document.querySelector('#exposure')
+const imgInput = document.querySelector('#image-url')
+const quantityInput = document.querySelector('#quantity')
+const priceInput = document.querySelector('#prix')
+const wateringInput = document.querySelector('#watering')
+
+
+
+const errorName = nameInput.nextElementSibling
+const errorScientificName = scicNameInput.nextElementSibling
+const errorCategory = categInput.nextElementSibling
+const errorExposition = exposureInput.nextElementSibling
+const errorQuantity = quantityInput.nextElementSibling
+const errorPrice = priceInput.nextElementSibling
+const errorImage = imgInput.nextElementSibling
+const errorWatering = wateringInput.nextElementSibling
+
+
+
+export function validation() {
+    let valide = true
+
+    const regex_nom = /^[\p{L} '-]{3,50}$/u
+    const regex_nom_scientifique = /^[\p{L} .-]{2,80}$/u
+    const regex_prix = /^\d+(\.\d{1,2})?$/
+    const regex_quantite = /^\d+$/
+    const regex_image = /^https?:\/\/\S+$/i
+    const regex_watering = /^(Faible|Modéré|Fréquent)$/
+
+    if (!regex_nom.test(nameInput.value.trim())) {
+        errorName.classList.remove('hidden')
+        errorName.textContent = 'Le nom doit contenir entre 3 et 50 caractères.'
+        valide = false
+    } else {
+        errorName.classList.add('hidden')
+    }
+
+    if (!regex_nom_scientifique.test(scicNameInput.value.trim())) {
+        errorScientificName.classList.remove('hidden')
+        errorScientificName.textContent = 'Veuillez saisir un nom scientifique valide.'
+        valide = false
+    } else {
+        errorScientificName.classList.add('hidden')
+    }
+
+    if (categInput.value.trim() === '') {
+        errorCategory.classList.remove('hidden')
+        errorCategory.textContent = 'Veuillez sélectionner une catégorie.'
+        valide = false
+    } else {
+        errorCategory.classList.add('hidden')
+    }
+
+    if (exposureInput.value.trim() === '') {
+        errorExposition.classList.remove('hidden')
+        errorExposition.textContent = 'Veuillez saisir une exposition.'
+        valide = false
+    } else {
+        errorExposition.classList.add('hidden')
+    }
+
+    if (!regex_quantite.test(quantityInput.value.trim())) {
+        errorQuantity.classList.remove('hidden')
+        errorQuantity.textContent = 'Veuillez saisir un nombre entier positif ou nul.'
+        valide = false
+    } else {
+        errorQuantity.classList.add('hidden')
+    }
+
+    if (!regex_prix.test(priceInput.value.trim())) {
+        errorPrice.classList.remove('hidden')
+        errorPrice.textContent = 'Veuillez saisir un prix positif ou nul.'
+        valide = false
+    } else {
+        errorPrice.classList.add('hidden')
+    }
+
+
+    if (imgInput.value.trim() !== '' && !regex_image.test(imgInput.value.trim())) {
+        errorImage.classList.remove('hidden')
+        errorImage.textContent = 'Veuillez saisir une URL valide.'
+        valide = false
+    } else {
+        errorImage.classList.add('hidden')
+    }
+
+    if (!regex_watering.test(wateringInput.value.trim())) {
+        errorWatering.classList.remove('hidden')
+        errorWatering.textContent = 'Veuillez sélectionner une fréquence d’arrosage.'
+        valide = false
+    } else {
+        errorWatering.classList.add('hidden')
+    }
+
+
+    return valide
 }
+nameInput.addEventListener('input', () => validation())
+scicNameInput.addEventListener('input', () => validation())
+categInput.addEventListener('change', () => validation())
+exposureInput.addEventListener('input', () => validation())
+quantityInput.addEventListener('input', () => validation())
+priceInput.addEventListener('input', () => validation())
+imgInput.addEventListener('input', () => validation())
+wateringInput.addEventListener('change', () => validation())
 
-export function validationDajout(valeur){
-    const mesErreurs ={}
-    const valid ={}
-    const name = valeur.name.trim()
-    const sci = valeur.scientificName.trim()
-    const exposition = valeur.exposition.trim()
-    const quantity = valeur.quantity.trim()
-    const price = valeur.price.trim()
-    const image = valeur.image.trim()
 
-    if(!name){
-        mesErreurs.name = 'Le nom est obligatoire.'
-    }else if(!REGEX.name.test(name)){
-        mesErreurs.name ='3 à 30 caractères : lettres, chiffres, espace, apostrophe ou tiret.'
-    }else{
-     valid.name ='Champ valide'
-    }
-
-   if(!sci){
-    mesErreurs.scientificName= 'Le nom scientifique est obligatoire.'
-   }else if(!REGEX.scientificName.test(sci)){
-    mesErreurs.scientificName = 'Format attendu (ex. Mentha spicata).'
-   }else{
-     valid.scientificName ='Champ valide'
-    }
-
-    if (!REGEX.category.test(values.category)) {
-        mesErreurs.category = 'Choisissez une catégorie.'
-    }else{
-     valid.category ='Champ valide'
-    }
-
-    if (!exposition) {
-        errors.exposition = "L'exposition est obligatoire."
-    } else if (!REGEX.exposition.test(exposition)) {
-        mesErreurs.exposition = '3 à 40 lettres, sans chiffres (ex. Plein soleil).'
-    }else{
-     valid.exposition ='Champ valide'
-    }
-
-    if (!REGEX.watering.test(values.watering)) {
-        mesErreurs.watering = "Choisissez un niveau d'arrosage."
-    }else{
-     valid.watering='Champ valide'
-    }
-
-    if (!quantity) {
-        mesErreurs.quantity = 'La quantité est obligatoire.'
-    } else if (!REGEX.quantity.test(quantity)) {
-        mesErreurs.quantity = 'Entrez un nombre positif.'
-    }else{
-     valid.quantity ='Champ valide'
-    }
-
-     if (!price) {
-        errors.price = 'Le prix est obligatoire.'
-    } else if (!REGEX.price.test(price) || Number(price) <= 0) {
-        errors.price = 'Prix invalide (> 0, 2 décimales max).'
-    }else{
-     valid.price ='Champ valide'
-    }
-
-     if (image && !REGEX.image.test(image)) {
-        errors.image = 'URL invalide.'
-    }
-    return {mesErreurs , valid} 
-}
