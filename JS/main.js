@@ -28,16 +28,21 @@ init()
 
 
 ui.plantsGrid.addEventListener('click', function(e) {
-
     if (e.target.classList.contains('btn-supprimer')) {
-
         const id = e.target.dataset.id
-
         plantsList = plantsList.filter(function(plant) {
             return plant.id !== id
         })
-
         ui.afficherPlants(plantsList)
     }
+})
 
+ui.plantsGrid.addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn-modifier')) {
+        const id = e.target.dataset.id
+        const plant = plantsList.find(function(plant) {
+            return plant.id === id
+        })
+        ui.remplirFormulaire(plant)
+    }
 })

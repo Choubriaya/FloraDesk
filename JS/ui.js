@@ -85,6 +85,7 @@ buttons.append(btnModifier, btnSupprimer)
 export function openModal() {
     formplant.reset()
     dialog.showModal()
+    btnDialogSubmit.textContent = 'Enregistrer'
 }
 
 export function closeModal() {
@@ -109,7 +110,20 @@ export function AjoutPlant(plants) {
         quantity: Number(quantityInput.value),
         price: Number(priceInput.value),
         image: imgInput.value.trim()
-    };
+    }
 }
 
 
+export function remplirFormulaire(plant) {
+    nameInput.value = plant.name
+    scicNameInput.value = plant.scientificName
+    categInput.value = plant.category
+    exposureInput.value = plant.exposition
+    wateringInput.value = plant.watering
+    quantityInput.value = plant.quantity
+    priceInput.value = plant.price
+    imgInput.value = plant.image
+
+    btnDialogSubmit.textContent = 'Modifier'
+    dialog.showModal()
+}
