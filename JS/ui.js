@@ -20,6 +20,8 @@ export const searchInput = document.querySelector('#search-input')
 export const filterCatg = document.querySelector('#filter-catg')
 export const filtreSelect = document.querySelector('#filtre-select')
 
+export const listeDesVilles = document.querySelector('#liste-des-villes')
+
 export function afficherPlants(plants) {
     plantsGrid.textContent = ''
 
