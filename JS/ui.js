@@ -1,5 +1,4 @@
 export const plantsGrid = document.querySelector('#plants-grid')
-const inventoryCount = document.querySelector('#inventory-count')
 
 const dialog = document.querySelector('#plant-dialog')
 export const formplant = document.querySelector('#plant-form')
@@ -16,9 +15,11 @@ const imgInput = document.querySelector('#image-url')
 const quantityInput = document.querySelector('#quantity')
 const priceInput = document.querySelector('#prix')
 const wateringInput = document.querySelector('#watering')
+export const plantIdInput = document.querySelector('#plant-id')
+export const searchInput = document.querySelector('#search-input')
+export const filterCatg = document.querySelector('#filter-catg')
 
 export function afficherPlants(plants) {
-    inventoryCount.textContent = `${plants.length} plante(s) affichée(s) sur ${plants.length}`
     plantsGrid.textContent = ''
 
     plants.forEach(plant => {
@@ -57,23 +58,22 @@ export function afficherPlants(plants) {
         stockPrice.className = 'mt-2 text-sm font-semibold text-gray-900'
         stockPrice.textContent = `Stock : ${plant.quantity} — ${plant.price} DH`
 
-       const buttons = document.createElement('div')
-buttons.className = 'flex justify-between gap-3 mt-3'
-    
-const btnModifier = document.createElement('button')
-btnModifier.textContent = 'Modifier'
-btnModifier.dataset.id = plant.id
-btnModifier.className = 'btn-modifier text-green-600 hover:underline text-sm font-semibold'
+        const buttons = document.createElement('div')
+        buttons.className = 'flex justify-between gap-3 mt-3'
 
-const btnSupprimer = document.createElement('button')
-btnSupprimer.textContent = 'Supprimer'
-btnSupprimer.dataset.id = plant.id
-btnSupprimer.className = 'btn-supprimer text-red-600 hover:underline text-sm font-semibold'
+        const btnModifier = document.createElement('button')
+        btnModifier.textContent = 'Modifier'
+        btnModifier.dataset.id = plant.id
+        btnModifier.className = 'btn-modifier text-green-600 hover:underline text-sm font-semibold'
 
-buttons.append(btnModifier, btnSupprimer)
+        const btnSupprimer = document.createElement('button')
+        btnSupprimer.textContent = 'Supprimer'
+        btnSupprimer.dataset.id = plant.id
+        btnSupprimer.className = 'btn-supprimer text-red-600 hover:underline text-sm font-semibold'
 
+        buttons.append(btnModifier, btnSupprimer)
 
-        bodyCard.append(title, sciName, category, exposition, watering, stockPrice,buttons)
+        bodyCard.append(title, sciName, category, exposition, watering, stockPrice, buttons)
         card.append(img, bodyCard)
         plantsGrid.append(card)
 
@@ -85,6 +85,7 @@ buttons.append(btnModifier, btnSupprimer)
 export function openModal() {
     formplant.reset()
     dialog.showModal()
+    plantIdInput.value = ''
     btnDialogSubmit.textContent = 'Enregistrer'
 }
 
@@ -95,7 +96,7 @@ export function closeModal() {
 
 function NextPlantId(plants) {
     const nextNumber = plants.length + 1
-    return `plt-${String(nextNumber).padStart("3,'0'")}`
+    return `plt-${String(nextNumber).padStart(3, '0')}`
 }
 
 
@@ -115,6 +116,7 @@ export function AjoutPlant(plants) {
 
 
 export function remplirFormulaire(plant) {
+    plantIdInput.value = plant.id
     nameInput.value = plant.name
     scicNameInput.value = plant.scientificName
     categInput.value = plant.category
