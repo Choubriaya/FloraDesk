@@ -1,0 +1,93 @@
+import * as api from './api.js'
+import * as ui from './ui.js'
+import * as val from './validation.js'
+
+let plantsList = []
+
+async function init() {
+    const plants = await api.Plants()
+    plantsList = [...plants]
+    ui.afficherPlants(plants)
+}
+
+ui.btnAdd.addEventListener('click', ui.openModal)
+ui.btnClose.addEventListener('click', ui.closeModal)
+ui.btnCancel.addEventListener('click', ui.closeModal)
+
+ui.formplant.addEventListener('submit', function (e) {
+    e.preventDefault()
+    if (!val.validation()) {
+        return
+    }
+ const donnesDlaplante = ui.AjoutPlant(plantsList)
+if(ui.plantIdInput.value!==""){
+donnesDlaplante.id = ui.plantIdInput.value // si lid nest pas vide jgarde lancienne carte et la modifie
+
+plantsList.forEach(function(plant,index){
+if(plant.id == ui.plantIdInput.value){
+    plantsList[index]=donnesDlaplante
+}
+})
+}else{
+    plantsList.push(donnesDlaplante)
+}   
+    ui.afficherPlants(plantsList)
+    ui.closeModal()
+})
+init()
+
+
+// ui.plantsGrid.addEventListener('click',function(e){
+//     if(e.target.classlist.contains('btn-supprimer')){
+//         const id = e.target.dataset.id
+//         plantsList=plantsList.filter(function(plant){
+//             return plant.id !=id
+//         })
+// ui.afficherPlants(plantsList)
+//   }
+// })
+
+
+ui.plantsGrid.addEventListener('click', function (e) {
+    const btn = e.target.closest('.btn-supprimer')
+    if (!btn) return
+
+    const id = btn.dataset.id
+
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#12a855",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            plantsList = plantsList.filter(function (plant) {
+                return plant.id != id
+            })
+            ui.afficherPlants(plantsList)
+
+            Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success"
+            });
+        }
+    })
+})
+
+
+
+ui.plantsGrid.addEventListener('click', function (e) {
+    const btn = e.target.closest('.btn-modifier')
+    if (!btn) return
+    const id = btn.dataset.id
+    const plant = plantsList.find(function (plant) {
+        return plant.id === id
+    })
+    if (plant) {
+        ui.remplirFormulaire(plant)
+    }
+})
