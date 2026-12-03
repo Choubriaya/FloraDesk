@@ -116,15 +116,20 @@ export function AjoutPlant(plants) {
 
 
 export function remplirFormulaire(plant) {
-    plantIdInput.value = plant.id
+    plantIdInput.value = plant.id 
     nameInput.value = plant.name
+    nameInput.disabled = true
     scicNameInput.value = plant.scientificName
+    scicNameInput.disabled = true
     categInput.value = plant.category
     exposureInput.value = plant.exposition
+    exposureInput.disabled = true
     wateringInput.value = plant.watering
+    wateringInput.disabled = true
     quantityInput.value = plant.quantity
     priceInput.value = plant.price
     imgInput.value = plant.image
+    imgInput.disabled = true
 
     btnDialogSubmit.textContent = 'Modifier'
     dialog.showModal()
