@@ -18,6 +18,12 @@ const wateringInput = document.querySelector('#watering')
 export const plantIdInput = document.querySelector('#plant-id')
 export const searchInput = document.querySelector('#search-input')
 export const filterCatg = document.querySelector('#filter-catg')
+export const filtreSelect = document.querySelector('#filtre-select')
+
+const kpiUnit = document.querySelector('#kpi-unit')
+const kpiRef = document.querySelector('#kpi-ref')
+const kpiInv = document.querySelector('#kpi-inv')
+const kpiStat = document.querySelector('#kpi-crit-stat')
 
 export function afficherPlants(plants) {
     plantsGrid.textContent = ''
@@ -133,4 +139,24 @@ export function remplirFormulaire(plant) {
 
     btnDialogSubmit.textContent = 'Modifier'
     dialog.showModal()
+}
+
+export function affichicherKPIS(plants) {
+    const totalReference = plants.length
+    let totalUnites = 0
+    let valeurTotal = 0
+    let critiqStock = 0
+
+    plants.forEach(function (plant) {
+        totalUnites += plant.quantity
+        valeurTotal += (plant.quantity * plant.price)
+
+        if (plant.quantity <= 5) {
+            critiqStock += 1
+        }
+    })
+    kpiRef.textContent = totalReference
+    kpiUnit.textContent= totalUnites
+    kpiInv.textContent=`${valeurTotal} DH`
+    kpiStat.textContent= critiqStock
 }
