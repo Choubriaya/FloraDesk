@@ -115,12 +115,21 @@ function filtrer(){
             return plant.category == categorie
         })
     }
-  //sort restant
-
-
-    ui.afficherPlants(res)
+     
+    const typeDeTri = ui.filtreSelect.value
+    if(typeDeTri){
+     res = res.sort(function(a,b){
+     if(typeDeTri === "price-asc") return a.price - b.price
+     if(typeDeTri === "price-desc") return b.price - a.price 
+     if(typeDeTri === "name-asc") return a.localeCompare(b.name)
+     if(typeDeTri === "name-desc") return b.localeCompare(a.name)
+     if(typeDeTri === "quantity-asc") return a.quantity -b.quantity
+     if(typeDeTri === "quantity-desc") return b.quantity -a.quantity
+     })
+    }
+    ui.afficherPlants(res) 
 }
-
+ui.filtreSelect.addEventListener('change',filtrer)
 ui.searchInput.addEventListener('input', filtrer)
-ui.filterCatg.addEventListener('change', filtrer)
+ui.filterCatg.addEventListener('change', filtrer) 
  
