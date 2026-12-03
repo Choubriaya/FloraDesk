@@ -1,6 +1,7 @@
 import * as api from './api.js'
 import * as ui from './ui.js'
 import * as val from './validation.js'
+import { cities } from '../data/meteo.js'
 
 let plantsList = []
 
@@ -135,3 +136,11 @@ ui.filtreSelect.addEventListener('change', filtrer)
 ui.searchInput.addEventListener('input', filtrer)
 ui.filterCatg.addEventListener('change', filtrer)
 
+function SelectedCity(){
+cities.forEach(location => {
+        const options = document.createElement('option')
+        options.textContent = location.city
+        ui.listeDesVilles.append(options)
+    })
+}
+SelectedCity() 

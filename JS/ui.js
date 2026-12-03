@@ -25,6 +25,8 @@ const kpiRef = document.querySelector('#kpi-ref')
 const kpiInv = document.querySelector('#kpi-inv')
 const kpiStat = document.querySelector('#kpi-crit-stat')
 
+export const listeDesVilles = document.querySelector('#liste-des-villes')
+
 export function afficherPlants(plants) {
     plantsGrid.textContent = ''
 
