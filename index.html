@@ -13,7 +13,7 @@
 
 <body class="bg-gray-50 text-gray-800">
     <header class="border-b border-gray-400 bg-white">
-        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 md:flex-row md:items-center md:justify-between">
+        <div class="mx-auto flex max-w-[1800px] flex-col gap-3 px-4 md:flex-row md:items-center md:justify-between">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">FloraDesk</h1>
                 <p class="text-md text-gray-500 mb-2">Gestion d'inventaire & météo pépinière</p>
@@ -28,7 +28,7 @@
             </nav>
         </div>
     </header>
-    <main class="mx-auto max-w-7xl px-4 py-6">
+    <main class="mx-auto max-w-[1800px] px-4 py-6">
 
         <section id="section-TDbrd" aria-label="Tableau de bord">
             <h2 class="text-xl font-bold text-gray-900 mb-3">Tableau de bord </h2>
@@ -90,29 +90,24 @@
 
             <div class="mt-4 space-y-4">
                 <div>
-                    <p class="text-base font-bold text-gray-900">Youssoufia,Maroc</p>
+                    <p id= "villeSelec" class="text-base font-bold text-gray-900">Youssoufia,Maroc</p>
                     <p class="text-sm text-gray-500">En attente de mise à jour...</p>
                 </div>
 
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="rounded-lg border border-green-100 bg-green-50 p-4">
                         <p class="text-xs text-gray-500">Température</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- °C</p>
+                        <p id="temp" class="mt-1 text-lg font-bold text-gray-900">-- °C</p>
                     </div>
 
                     <div class="rounded-lg border border-green-100 bg-green-50 p-4">
                         <p class="text-xs text-gray-500">Vent</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- km/h</p>
+                        <p id ="vent" class="mt-1 text-lg font-bold text-gray-900">-- km/h</p>
                     </div>
 
                     <div class="rounded-lg border border-green-100 bg-green-50 p-4">
                         <p class="text-xs text-gray-500">Précipitations</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- mm</p>
-                    </div>
-
-                    <div class="rounded-lg border border-green-100 bg-green-50 p-4">
-                        <p class="text-xs text-gray-500">Risque de pluie</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- %</p>
+                        <p id= "precip" class="mt-1 text-lg font-bold text-gray-900">-- mm</p>
                     </div>
                 </div>
 

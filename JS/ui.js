@@ -24,8 +24,16 @@ const kpiUnit = document.querySelector('#kpi-unit')
 const kpiRef = document.querySelector('#kpi-ref')
 const kpiInv = document.querySelector('#kpi-inv')
 const kpiStat = document.querySelector('#kpi-crit-stat')
+export const afficherMeteo = document.querySelector('#btn-meteo')
 
 export const listeDesVilles = document.querySelector('#liste-des-villes')
+export const inputVille = document.querySelector('#city-input')
+
+export const precip = document.querySelector('#precip')
+export const vent = document.querySelector('#vent')
+export const temp = document.querySelector('#temp')
+export const villeSelec = document.querySelector('#villeSelec')
+export const formMeteo= document.querySelector('#form-meteo')
 
 export function afficherPlants(plants) {
     plantsGrid.textContent = ''

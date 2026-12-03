@@ -6,8 +6,7 @@ import { cities } from '../data/meteo.js'
 let plantsList = []
 
 async function init() {
-    const plants = await api.Plants()
-    plantsList = [...plants]
+      plantsList= await api.Plants()
     // ui.afficherPlants(plants)
     filtrer()
     ui.affichicherKPIS(plantsList)
@@ -137,10 +136,39 @@ ui.searchInput.addEventListener('input', filtrer)
 ui.filterCatg.addEventListener('change', filtrer)
 
 function SelectedCity(){
-cities.forEach(location => {
-        const options = document.createElement('option')
-        options.textContent = location.city
-        ui.listeDesVilles.append(options)
-    })
+// cities.forEach(location => {
+//         const options = document.createElement('option')
+//         options.textContent = location.city
+//         ui.listeDesVilles.append(options)
+//     })
+
+const resp = cities.map(function(location){
+    const option = document.createElement('option')
+    option.textContent=location.city
+    return option
+})
+ui.listeDesVilles.append(...resp)
 }
 SelectedCity() 
+
+
+async function VilleTrouve(ville){
+const resp = await api.chargerVille(ville)
+// console.log(resp);
+const lat = resp.latitude
+const long = resp.longitude
+const data = await api.getMeteo(lat,long)
+ui.villeSelec.textContent = `${ville},Maroc`
+ui.temp.textContent = `${data.temperature_2m} °C`
+ui.vent.textContent = `${data.wind_speed_10m} km/h`
+ui.precip.textContent = `${data.precipitation} mm`
+// console.log(data)
+}
+
+
+ui.formMeteo.addEventListener('click',async function(e){
+    e.preventDefault();
+await VilleTrouve(ui.inputVille.value)
+})
+await VilleTrouve(ui.inputVille.value)
+ 
