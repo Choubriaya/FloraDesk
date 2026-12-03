@@ -7,7 +7,8 @@ let plantsList = []
 async function init() {
     const plants = await api.Plants()
     plantsList = [...plants]
-    ui.afficherPlants(plants)
+    // ui.afficherPlants(plants)
+    filtrer()
 }
 
 ui.btnAdd.addEventListener('click', ui.openModal)
@@ -31,7 +32,8 @@ if(plant.id == ui.plantIdInput.value){
 }else{
     plantsList.push(donnesDlaplante)
 }   
-    ui.afficherPlants(plantsList)
+    // ui.afficherPlants(plantsList)
+    filtrer()
     ui.closeModal()
 })
 init()
@@ -67,7 +69,8 @@ ui.plantsGrid.addEventListener('click', function (e) {
             plantsList = plantsList.filter(function (plant) {
                 return plant.id != id
             })
-            ui.afficherPlants(plantsList)
+            // ui.afficherPlants(plantsList)
+            filtrer()
 
             Swal.fire({
                 title: "Deleted!",
@@ -91,3 +94,33 @@ ui.plantsGrid.addEventListener('click', function (e) {
         ui.remplirFormulaire(plant)
     }
 })
+
+
+//mes filtres 
+
+function filtrer(){
+    let res =[...plantsList]
+    const textchrch =ui.searchInput.value.trim().toLowerCase()
+    if(textchrch){
+        res = res.filter(function(plant){
+            const nom = plant.name.toLowerCase()
+            const sci = plant.scientificName.toLowerCase()
+            return nom.includes(textchrch) || sci.includes(textchrch)
+        })
+    }
+
+    const categorie = ui.filterCatg.value 
+    if(categorie){
+        res = res.filter(function(plant){
+            return plant.category == categorie
+        })
+    }
+  //sort restant
+
+
+    ui.afficherPlants(res)
+}
+
+ui.searchInput.addEventListener('input', filtrer)
+ui.filterCatg.addEventListener('change', filtrer)
+ 
