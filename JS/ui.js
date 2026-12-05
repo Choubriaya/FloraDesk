@@ -35,6 +35,19 @@ export const temp = document.querySelector('#temp')
 export const villeSelec = document.querySelector('#villeSelec')
 export const formMeteo= document.querySelector('#form-meteo')
 
+export const meteoErrMsg = document.querySelector('#meteo-err-msg')
+export const meteoSkeleton = document.querySelector('#meteo-skeleton')
+export const meteoContenu = document.querySelector('#meteo-contenu')
+
+export const inventErreur = document.querySelector('#invent-erreur')
+export const inventMsgErr = document.querySelector('#inventMsg-err')
+export const btnRetry = document.querySelector('#btn-retry')
+export const vide = document.querySelector('#vide')
+export const plantsSkeleton = document.querySelector('#plants-skeleton')
+export const attente =document.querySelector('#attente')
+export const citymssg =document.querySelector('#city-mssg')
+export const conseilMeteo = document.querySelector('#conseil-meteo')
+
 export function afficherPlants(plants) {
     plantsGrid.textContent = ''
 
@@ -51,15 +64,15 @@ export function afficherPlants(plants) {
         bodyCard.className = 'p-4'
 
         const title = document.createElement('h3')
-        title.className = 'text-lg font-bold text-gray-900'
+        title.className = 'text-xl font-bold text-gray-900'
         title.textContent = plant.name
 
         const sciName = document.createElement('p')
-        sciName.className = 'text-xs italic text-gray-500'
+        sciName.className = 'text-base italic text-gray-500'
         sciName.textContent = plant.scientificName
 
         const category = document.createElement('p')
-        category.className = 'mt-2 text-sm text-gray-600'
+        category.className = 'py-1 text-sm font-medium text-green-800'
         category.textContent = `Catégorie : ${plant.category}`
 
         const exposition = document.createElement('p')
@@ -71,7 +84,7 @@ export function afficherPlants(plants) {
         watering.textContent = `Arrosage : ${plant.watering}`
 
         const stockPrice = document.createElement('p')
-        stockPrice.className = 'mt-2 text-sm font-semibold text-gray-900'
+        stockPrice.className = 'mt-2 text-lg font-semibold text-gray-900'
         stockPrice.textContent = `Stock : ${plant.quantity} — ${plant.price} DH`
 
         const buttons = document.createElement('div')
@@ -80,12 +93,11 @@ export function afficherPlants(plants) {
         const btnModifier = document.createElement('button')
         btnModifier.textContent = 'Modifier'
         btnModifier.dataset.id = plant.id
-        btnModifier.className = 'btn-modifier text-green-600 hover:underline text-sm font-semibold'
-
+        btnModifier.className = 'btn-modifier rounded-lg border border-gray-300 px-3.5 py-1.5 text-base font-medium text-green-700 hover:bg-green-100'
         const btnSupprimer = document.createElement('button')
         btnSupprimer.textContent = 'Supprimer'
         btnSupprimer.dataset.id = plant.id
-        btnSupprimer.className = 'btn-supprimer text-red-600 hover:underline text-sm font-semibold'
+        btnSupprimer.className = 'btn-supprimer rounded-lg bg-red-50 px-3.5 py-1.5 text-base font-medium text-red-500 hover:bg-red-200'
 
         buttons.append(btnModifier, btnSupprimer)
 
@@ -98,8 +110,15 @@ export function afficherPlants(plants) {
 }
 
 
+
+
+
+
+
+
 export function openModal() {
     formplant.reset()
+    formplant.querySelectorAll('p').forEach(p => p.classList.add('hidden'))
     dialog.showModal()
     plantIdInput.value = ''
     btnDialogSubmit.textContent = 'Enregistrer'
@@ -132,6 +151,7 @@ export function AjoutPlant(plants) {
 
 
 export function remplirFormulaire(plant) {
+    formplant.querySelectorAll('p').forEach(p => p.classList.add('hidden'))
     plantIdInput.value = plant.id
     nameInput.value = plant.name
     scicNameInput.value = plant.scientificName
@@ -164,4 +184,67 @@ export function affichicherKPIS(plants) {
     kpiUnit.textContent= totalUnites
     kpiInv.textContent=`${valeurTotal} DH`
     kpiStat.textContent= critiqStock
+}
+
+export function afficherCharge(){
+    plantsSkeleton.classList.remove('hidden')
+    inventErreur.classList.add("hidden")
+    plantsGrid.classList.add('hidden')
+    vide.classList.add('hidden')
+}
+
+export function cacherCharge() {
+    plantsSkeleton.classList.add('hidden')
+    plantsGrid.classList.remove('hidden')
+}
+
+export function afficherErreur(){
+    plantsSkeleton.classList.add("hidden")
+    inventErreur.classList.remove("hidden")
+    plantsGrid.classList.add("hidden")
+}
+
+export function afficherChargMeteo() {
+    meteoSkeleton.classList.remove('hidden')
+    meteoErrMsg.classList.add('hidden')
+    meteoContenu.classList.add('hidden')
+}
+
+export function cacherChargMeteo() {
+    meteoSkeleton.classList.add('hidden')
+    meteoContenu.classList.remove('hidden')
+}
+
+export function afficherErreurMeteo() {
+    meteoSkeleton.classList.add("hidden")
+    meteoErrMsg.classList.remove("hidden")
+    meteoContenu.classList.add("hidden")
+}
+
+export function afficherConseilMeteo(data) {
+    const temp = data.temperature_2m
+    const vent = data.wind_speed_10m
+    const pluie = data.precipitation
+    const code = data.weather_code
+
+    let conseil = ""
+
+   if (pluie > 0 || (code >= 51 && code <= 99)) {
+        conseil = "🌧️ Pluie ou averse : suspendez l'arrosage extérieur et vérifiez le drainage des pots."
+    } else if (vent >= 20) {
+        conseil = "💨 Vent modéré à fort : abritez les plantes fragiles et tuteurez les jeunes plants."
+    } else if (temp >= 28) {
+        conseil = "☀️ Forte chaleur : arrosez tôt le matin ou le soir et ombragez les plantes sensibles."
+    } else if (temp <= 12) {
+        conseil = "❄️ Temps frais : réduisez l'arrosage et protégez les plantes sensibles au froid."
+    } else if (code === 45 || code === 48) {
+        conseil = "🌫️ Brouillard / humidité : espacez les arrosages pour éviter l'excès d'humidité."
+    } else if (code === 0) {
+        conseil = "🌤️ Ciel dégagé : surveillez l'évaporation des plantes exposées en plein soleil."
+    } else if (code === 1 || code === 2 || code === 3) {
+        conseil = "⛅ Temps nuageux : conditions douces, maintenez un arrosage modéré."
+    } else {
+        conseil = "🌿 Conditions stables : poursuivez l'entretien habituel de la pépinière."
+    }
+    conseilMeteo.textContent = conseil
 }

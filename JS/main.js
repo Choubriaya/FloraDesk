@@ -6,12 +6,17 @@ import { cities } from '../data/meteo.js'
 let plantsList = []
 
 async function init() {
-      plantsList= await api.Plants()
-    // ui.afficherPlants(plants)
+    ui.afficherCharge()
+    plantsList = await api.Plants()
+    if (!plantsList) {
+        ui.afficherErreur()
+        return
+    }
     filtrer()
+    ui.cacherCharge()
     ui.affichicherKPIS(plantsList)
 }
-
+ui.btnRetry.addEventListener('click', init)
 ui.btnAdd.addEventListener('click', ui.openModal)
 ui.btnClose.addEventListener('click', ui.closeModal)
 ui.btnCancel.addEventListener('click', ui.closeModal)
@@ -59,13 +64,12 @@ ui.plantsGrid.addEventListener('click', function (e) {
     const id = btn.dataset.id
 
     Swal.fire({
-        title: "Are you sure?",
-        text: "You won't be able to revert this!",
+        title: "Êtes-vous sûr ?",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#12a855",
         cancelButtonColor: "#d33",
-        confirmButtonText: "Yes, delete it!"
+        confirmButtonText: "Oui, Supprime la !"
     }).then((result) => {
         if (result.isConfirmed) {
             plantsList = plantsList.filter(function (plant) {
@@ -75,8 +79,8 @@ ui.plantsGrid.addEventListener('click', function (e) {
             filtrer()
             ui.affichicherKPIS(plantsList)
             Swal.fire({
-                title: "Deleted!",
-                text: "Your file has been deleted.",
+                title: "Supprimé!",
+                text: "Ta plant à été supprimé.",
                 icon: "success"
             });
         }
@@ -112,7 +116,7 @@ function filtrer() {
     }
 
     const categorie = ui.filterCatg.value
-    if (categorie && categorie !=="all" ) {
+    if (categorie && categorie !== "all") {
         res = res.filter(function (plant) {
             return plant.category == categorie
         })
@@ -135,40 +139,55 @@ ui.filtreSelect.addEventListener('change', filtrer)
 ui.searchInput.addEventListener('input', filtrer)
 ui.filterCatg.addEventListener('change', filtrer)
 
-function SelectedCity(){
-// cities.forEach(location => {
-//         const options = document.createElement('option')
-//         options.textContent = location.city
-//         ui.listeDesVilles.append(options)
-//     })
+function SelectedCity() {
+    // cities.forEach(location => {
+    //         const options = document.createElement('option')
+    //         options.textContent = location.city
+    //         ui.listeDesVilles.append(options)
+    //     })
 
-const resp = cities.map(function(location){
-    const option = document.createElement('option')
-    option.textContent=location.city
-    return option
-})
-ui.listeDesVilles.append(...resp)
+    const resp = cities.map(function (location) {
+        const option = document.createElement('option')
+        option.value = location.city
+        option.textContent = location.city
+        return option
+    })
+    ui.listeDesVilles.append(...resp)
 }
-SelectedCity() 
+SelectedCity()
 
 
-async function VilleTrouve(ville){
-const resp = await api.chargerVille(ville)
-// console.log(resp);
-const lat = resp.latitude
-const long = resp.longitude
-const data = await api.getMeteo(lat,long)
-ui.villeSelec.textContent = `${ville},Maroc`
-ui.temp.textContent = `${data.temperature_2m} °C`
-ui.vent.textContent = `${data.wind_speed_10m} km/h`
-ui.precip.textContent = `${data.precipitation} mm`
-// console.log(data)
+async function VilleTrouve(ville) {
+    const nomVille = ville.trim()
+    if (!nomVille) {
+        ui.afficherErreurMeteo("Veuillez saisir une ville.")
+        return
+    }
+
+    ui.afficherChargMeteo()
+    const resp = await api.chargerVille(nomVille)
+
+    if (!resp) {
+        ui.afficherErreurMeteo("Aucune ville trouvée !!!")
+        return
+    }
+
+    const data = await api.getMeteo(resp.latitude, resp.longitude)
+    if (!data) {
+        ui.afficherErreurMeteo("Impossible de charger la météo.")
+        return
+    }
+
+    ui.villeSelec.textContent = `${resp.name}, ${resp.country ?? 'Maroc'}`
+    ui.temp.textContent = `${data.temperature_2m} °C`
+    ui.vent.textContent = `${data.wind_speed_10m} km/h`
+    ui.precip.textContent = `${data.precipitation} mm`
+    ui.afficherConseilMeteo(data)
+    ui.cacherChargMeteo()
 }
 
-
-ui.formMeteo.addEventListener('click',async function(e){
-    e.preventDefault();
-await VilleTrouve(ui.inputVille.value)
+ui.formMeteo.addEventListener('submit', async function (e) {
+    e.preventDefault()
+    await VilleTrouve(ui.inputVille.value)
 })
 await VilleTrouve(ui.inputVille.value)
- 
