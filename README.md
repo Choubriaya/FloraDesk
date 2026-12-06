@@ -16,11 +16,11 @@ Développée avec **JavaScript Vanilla ES6+**, **Tailwind CSS** et **Axios**, Fl
 
 ### Tableau de bord
 
-![Tableau de bord FloraDesk](./asets/dashboard.png)
+![Tableau de bord FloraDesk](./assets/images/dashbord.png)
 
 ### Formulaire d'ajout et de modification
 
-![Formulaire FloraDesk](./asets/dashbord-ajout et modif.png)
+![Formulaire FloraDesk](./assets/images/dashbord-ajout.png)
 
 ## Fonctionnalités
 
