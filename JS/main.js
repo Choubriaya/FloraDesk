@@ -16,7 +16,6 @@ async function init() {
     ui.cacherCharge()
     ui.affichicherKPIS(plantsList)
 }
-ui.btnRetry.addEventListener('click', init)
 ui.btnAdd.addEventListener('click', ui.openModal)
 ui.btnClose.addEventListener('click', ui.closeModal)
 ui.btnCancel.addEventListener('click', ui.closeModal)
@@ -132,6 +131,12 @@ function filtrer() {
             if (typeDeTri === "quantity-asc") return a.quantity - b.quantity
             if (typeDeTri === "quantity-desc") return b.quantity - a.quantity
         })
+    }
+
+    if (res.length === 0) {
+        ui.vide.classList.remove('hidden')
+    } else {
+        ui.vide.classList.add('hidden')
     }
     ui.afficherPlants(res)
 }

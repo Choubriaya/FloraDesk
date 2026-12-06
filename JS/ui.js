@@ -39,9 +39,6 @@ export const meteoErrMsg = document.querySelector('#meteo-err-msg')
 export const meteoSkeleton = document.querySelector('#meteo-skeleton')
 export const meteoContenu = document.querySelector('#meteo-contenu')
 
-export const inventErreur = document.querySelector('#invent-erreur')
-export const inventMsgErr = document.querySelector('#inventMsg-err')
-export const btnRetry = document.querySelector('#btn-retry')
 export const vide = document.querySelector('#vide')
 export const plantsSkeleton = document.querySelector('#plants-skeleton')
 export const attente =document.querySelector('#attente')
@@ -119,6 +116,12 @@ export function afficherPlants(plants) {
 export function openModal() {
     formplant.reset()
     formplant.querySelectorAll('p').forEach(p => p.classList.add('hidden'))
+     nameInput.readOnly = false
+    scicNameInput.readOnly = false
+    exposureInput.readOnly = false
+    wateringInput.readOnly = false
+    imgInput.readOnly = false
+
     dialog.showModal()
     plantIdInput.value = ''
     btnDialogSubmit.textContent = 'Enregistrer'
@@ -161,6 +164,11 @@ export function remplirFormulaire(plant) {
     quantityInput.value = plant.quantity
     priceInput.value = plant.price
     imgInput.value = plant.image
+    nameInput.readOnly = true
+    scicNameInput.readOnly = true
+    exposureInput.readOnly = true
+    wateringInput.readOnly = true
+    imgInput.readOnly = true
 
     btnDialogSubmit.textContent = 'Modifier'
     dialog.showModal()
@@ -188,7 +196,6 @@ export function affichicherKPIS(plants) {
 
 export function afficherCharge(){
     plantsSkeleton.classList.remove('hidden')
-    inventErreur.classList.add("hidden")
     plantsGrid.classList.add('hidden')
     vide.classList.add('hidden')
 }
