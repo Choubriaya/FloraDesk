@@ -33,7 +33,7 @@ export const precip = document.querySelector('#precip')
 export const vent = document.querySelector('#vent')
 export const temp = document.querySelector('#temp')
 export const villeSelec = document.querySelector('#villeSelec')
-export const formMeteo= document.querySelector('#form-meteo')
+export const formMeteo = document.querySelector('#form-meteo')
 
 export const meteoErrMsg = document.querySelector('#meteo-err-msg')
 export const meteoSkeleton = document.querySelector('#meteo-skeleton')
@@ -41,8 +41,8 @@ export const meteoContenu = document.querySelector('#meteo-contenu')
 
 export const vide = document.querySelector('#vide')
 export const plantsSkeleton = document.querySelector('#plants-skeleton')
-export const attente =document.querySelector('#attente')
-export const citymssg =document.querySelector('#city-mssg')
+export const attente = document.querySelector('#attente')
+export const citymssg = document.querySelector('#city-mssg')
 export const conseilMeteo = document.querySelector('#conseil-meteo')
 
 export function afficherPlants(plants) {
@@ -60,9 +60,19 @@ export function afficherPlants(plants) {
         const bodyCard = document.createElement('div')
         bodyCard.className = 'p-4'
 
+         const divName = document.createElement('div')
+         divName.className = 'flex justify-between gap-3 mt-3'
+
         const title = document.createElement('h3')
         title.className = 'text-xl font-bold text-gray-900'
         title.textContent = plant.name
+        
+        const stockCritique = document.createElement('p')
+        if(plant.quantity<=5){
+            stockCritique.className ='rounded-lg bg-red-50 px-3 py-1 text-sm font-medium text-red-500'
+            stockCritique.textContent= 'Stock critique'
+        }
+        divName.append(title,stockCritique)
 
         const sciName = document.createElement('p')
         sciName.className = 'text-base italic text-gray-500'
@@ -84,6 +94,7 @@ export function afficherPlants(plants) {
         stockPrice.className = 'mt-2 text-lg font-semibold text-gray-900'
         stockPrice.textContent = `Stock : ${plant.quantity} — ${plant.price} DH`
 
+
         const buttons = document.createElement('div')
         buttons.className = 'flex justify-between gap-3 mt-3'
 
@@ -98,7 +109,7 @@ export function afficherPlants(plants) {
 
         buttons.append(btnModifier, btnSupprimer)
 
-        bodyCard.append(title, sciName, category, exposition, watering, stockPrice, buttons)
+        bodyCard.append(divName, sciName, category, exposition, watering, stockPrice, buttons)
         card.append(img, bodyCard)
         plantsGrid.append(card)
 
@@ -108,15 +119,10 @@ export function afficherPlants(plants) {
 
 
 
-
-
-
-
-
 export function openModal() {
     formplant.reset()
     formplant.querySelectorAll('p').forEach(p => p.classList.add('hidden'))
-     nameInput.readOnly = false
+    nameInput.readOnly = false
     scicNameInput.readOnly = false
     exposureInput.readOnly = false
     wateringInput.readOnly = false
@@ -189,12 +195,12 @@ export function affichicherKPIS(plants) {
         }
     })
     kpiRef.textContent = totalReference
-    kpiUnit.textContent= totalUnites
-    kpiInv.textContent=`${valeurTotal} DH`
-    kpiStat.textContent= critiqStock
+    kpiUnit.textContent = totalUnites
+    kpiInv.textContent = `${valeurTotal} DH`
+    kpiStat.textContent = critiqStock
 }
 
-export function afficherCharge(){
+export function afficherCharge() {
     plantsSkeleton.classList.remove('hidden')
     plantsGrid.classList.add('hidden')
     vide.classList.add('hidden')
@@ -205,7 +211,7 @@ export function cacherCharge() {
     plantsGrid.classList.remove('hidden')
 }
 
-export function afficherErreur(){
+export function afficherErreur() {
     plantsSkeleton.classList.add("hidden")
     inventErreur.classList.remove("hidden")
     plantsGrid.classList.add("hidden")
@@ -236,7 +242,7 @@ export function afficherConseilMeteo(data) {
 
     let conseil = ""
 
-   if (pluie > 0 || (code >= 51 && code <= 99)) {
+    if (pluie > 0 || (code >= 51 && code <= 99)) {
         conseil = "🌧️ Pluie ou averse : suspendez l'arrosage extérieur et vérifiez le drainage des pots."
     } else if (vent >= 20) {
         conseil = "💨 Vent modéré à fort : abritez les plantes fragiles et tuteurez les jeunes plants."

@@ -10,7 +10,7 @@ async function init() {
     plantsList = await api.Plants()
     if (!plantsList) {
         ui.afficherErreur()
-        return
+        return 
     }
     filtrer()
     ui.cacherCharge()
