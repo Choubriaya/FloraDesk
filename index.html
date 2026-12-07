@@ -13,13 +13,13 @@
 
 <body class="bg-gray-50 text-gray-800">
     <header class="border-b border-gray-400 bg-white">
-        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 md:flex-row md:items-center md:justify-between">
+        <div class="mx-auto flex max-w-[1800px] flex-col gap-3 px-4 md:flex-row md:items-center md:justify-between">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">FloraDesk</h1>
-                <p class="text-md text-gray-500 mb-2">Gestion d'inventaire & météo pépinière</p>
+                <h1 class="text-5xl font-bold text-gray-900">FloraDesk</h1>
+                <p class="text-xl text-gray-500 mb-2">Gestion d'inventaire & météo pépinière</p>
             </div>
 
-            <nav aria-label="Navigation principale" class="flex flex-wrap gap-2 text-sm font-medium">
+            <nav aria-label="Navigation principale" class="flex flex-wrap gap-2 text-lg font-medium">
                 <a href="#section-TDbrd" class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">Tableau de
                     bord</a>
                 <a href="#section-meteo" class="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100">Météo</a>
@@ -28,134 +28,125 @@
             </nav>
         </div>
     </header>
-    <main class="mx-auto max-w-7xl px-4 py-6">
+    <main class="mx-auto max-w-[1800px] px-4 py-6">
 
         <section id="section-TDbrd" aria-label="Tableau de bord">
-            <h2 class="text-xl font-bold text-gray-900 mb-3">Tableau de bord </h2>
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">Tableau de bord </h2>
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
                 <article class="rounded-xl border border-gray-200 bg-white p-5">
-                    <p class="text-sm text-gray-500">Références en stock</p>
-                    <p id="kpi-ref" class="mt-1 text-2xl font-bold text-gray-900">0</p>
+                    <p class="text-lg text-gray-500">Références en stock</p>
+                    <p id="kpi-ref" class="mt-1 text-4xl font-bold text-gray-900">0</p>
                 </article>
 
                 <article class="rounded-xl border border-gray-200 bg-white p-5">
-                    <p class="text-sm text-gray-500">Unités en stock</p>
-                    <p id="kpi-unit" class="mt-1 text-2xl font-bold text-gray-900">0</p>
+                    <p class="text-lg text-gray-500">Unités en stock</p>
+                    <p id="kpi-unit" class="mt-1 text-4xl font-bold text-gray-900">0</p>
                 </article>
 
                 <article class="rounded-xl border border-gray-200 bg-white p-5">
-                    <p class="text-sm text-gray-500">Valeur de l'inventaire</p>
-                    <p id="kpi-inv" class="mt-1 text-2xl font-bold text-gray-900">0 DH</p>
+                    <p class="text-lg text-gray-500">Valeur de l'inventaire</p>
+                    <p id="kpi-inv" class="mt-1 text-4xl font-bold text-gray-900">0 DH</p>
                 </article>
 
                 <article class="rounded-xl border border-gray-200 bg-white p-5">
-                    <p class="text-sm text-gray-500">En stock critique (≤ 5)</p>
-                    <p id="kpi-crit-stat" class="mt-1 text-2xl font-bold text-red-600">0 </p>
+                    <p class="text-lg text-gray-500">En stock critique (≤ 5)</p>
+                    <p id="kpi-crit-stat" class="mt-1 text-4xl font-bold text-red-600">0 </p>
                 </article>
             </div>
         </section>
 
-        <section id="section-meteo" aria-label="meteo" class="rounded-xl border border-gray-200 bg-white p-5 mt-4">
+        <section id="section-meteo" aria-label="meteo" class=" rounded-xl border border-gray-200 bg-white p-5 mt-4">
+
             <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <h2 id="title-meteo" class="text-xl font-bold text-gray-900">Météo de la pépinière</h2>
+                    <h2 id="title-meteo" class="text-3xl font-bold text-gray-900">Météo de la pépinière</h2>
                 </div>
 
                 <form id="form-meteo" class="flex flex-col gap-2 sm:flex-row sm:items-end">
                     <div>
-                        <label for="city-input" class="block text-sm font-medium text-gray-700">Ville</label>
-                        <input id="city-input" name="city" type="text" list="liste des villes" value="Youssoufia"
+                        <label for="city-input" class="block text-lg font-medium text-gray-700">Ville</label>
+                        <input id="city-input" name="city" type="text" list="liste-des-villes" value="Youssoufia"
                             aria-describedby="weather-status"
-                            class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none sm:w-56">
-                        <datalist id="liste des villes">
-                            <option value="Berkane"></option>
-                            <option value="Youssoufia"></option>
-                            <option value="Marrakech"></option>
-                            <option value="Casablanca"></option>
-                            <option value="Rabat"></option>
-                            <option value="Agadir"></option>
-                            <option value="Nador"></option>
-                            <option value="Safi"></option>
-                            <option value="Meknès"></option>
+                            class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none sm:w-56">
+                        <datalist id="liste-des-villes">
                         </datalist>
-                        <p class="mt-1 text-xs text-gray-500">
+                        <p id="meteo-err-msg" class="hidden mt-1 text-base font-medium text-red-600">
+                            Aucune ville trouvée !!!
+                        </p>
+
+                        <p id="city-mssg" class="mt-1 text-base text-gray-500">
                             Choisissez une ville proposée ou saisissez-en une autre.
                         </p>
                     </div>
 
                     <button type="submit" id="btn-meteo"
-                        class="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800 sm:mb-5">
+                        class="rounded-lg bg-green-700 px-4 py-2 text-lg font-medium text-white hover:bg-green-800 sm:mb-5">
                         Afficher
                     </button>
                 </form>
             </div>
 
-            <!-- message d'erreur ou squellette j'lajoute après -->
-            <div id="weather-status" class="mt-3 text-sm font-medium text-gray-600">
+            <div id="meteo-skeleton" class="mt-4 space-y-4 animate-pulse hidden">
+                <div class="h-5 w-40 rounded bg-gray-200"></div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="h-20 rounded-lg border border-gray-200 bg-gray-100 p-4"></div>
+                    <div class="h-20 rounded-lg border border-gray-200 bg-gray-100 p-4"></div>
+                    <div class="h-20 rounded-lg border border-gray-200 bg-gray-100 p-4"></div>
+                </div>
+                <div class="h-11 w-full rounded-lg bg-gray-100"></div>
             </div>
 
-
-            <div class="mt-4 space-y-4">
+            <div id="meteo-contenu" class="mt-4 space-y-4">
                 <div>
-                    <p class="text-base font-bold text-gray-900">Youssoufia,Maroc</p>
-                    <p class="text-sm text-gray-500">En attente de mise à jour...</p>
+                    <p id="villeSelec" class="text-xl font-bold text-gray-900">Youssoufia,Maroc</p>
+                    <p id="attente" class="text-lg text-gray-500 hidden">En attente de mise à jour...</p>
                 </div>
 
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="rounded-lg border border-green-100 bg-green-50 p-4">
-                        <p class="text-xs text-gray-500">Température</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- °C</p>
+                        <p class="text-base text-gray-500">Température</p>
+                        <p id="temp" class="mt-1 text-2xl font-bold text-gray-900">-- °C</p>
                     </div>
 
                     <div class="rounded-lg border border-green-100 bg-green-50 p-4">
-                        <p class="text-xs text-gray-500">Vent</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- km/h</p>
+                        <p class="text-base text-gray-500">Vent</p>
+                        <p id="vent" class="mt-1 text-2xl font-bold text-gray-900">-- km/h</p>
                     </div>
 
                     <div class="rounded-lg border border-green-100 bg-green-50 p-4">
-                        <p class="text-xs text-gray-500">Précipitations</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- mm</p>
-                    </div>
-
-                    <div class="rounded-lg border border-green-100 bg-green-50 p-4">
-                        <p class="text-xs text-gray-500">Risque de pluie</p>
-                        <p class="mt-1 text-lg font-bold text-gray-900">-- %</p>
+                        <p class="text-base text-gray-500">Précipitations</p>
+                        <p id="precip" class="mt-1 text-2xl font-bold text-gray-900">-- mm</p>
                     </div>
                 </div>
 
-                <div class="rounded-lg border-l-4 border-green-700 bg-gray-100 px-4 py-3 text-sm text-gray-800">
+                <div class="rounded-lg border-l-4 border-green-700 bg-gray-100 px-4 py-3 text-lg text-gray-800">
                     <strong class="font-semibold">Conseil d'entretien :</strong>
-                    <span> Chargement du conseil selon la météo...</span>
+                    <span id="conseil-meteo">Chargement du conseil selon la météo...</span>
                 </div>
             </div>
         </section>
         <section id="section-inventaire" class="space-y-4 mt-4">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h2 class="text-xl font-bold text-gray-900">Inventaire</h2>
+                <h2 class="text-3xl font-bold text-gray-900">Inventaire</h2>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" id="btn-csv"
-                        class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
-                        Exporter en CSV
-                    </button>
-
                     <button type="button" id="btn-ajt-plant"
-                        class="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800">
+                        class="rounded-lg bg-green-700 px-4 py-2 text-lg font-medium text-white hover:bg-green-800">
                         + Ajouter une plante
                     </button>
                 </div>
             </div>
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
-                    <label for="search-input" class="block text-sm font-medium text-gray-700">Rechercher</label>
+                    <label for="search-input" class="block text-lg font-medium text-gray-700">Rechercher</label>
                     <input id="search-input" type="search" placeholder="Nom commun ou scientifique"
-                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
+                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
                 </div>
 
                 <div>
-                    <label for="filter-catg" class="block text-sm font-medium text-gray-700">Catégorie</label>
+                    <label for="filter-catg" class="block text-lg font-medium text-gray-700">Catégorie</label>
                     <select id="filter-catg"
-                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
+                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
                         <option value="all">Toutes les catégories</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Aromatique">Aromatique</option>
@@ -166,9 +157,9 @@
 
 
                 <div>
-                    <label for="filtre-select" class="block text-sm font-medium text-gray-700">Trier par</label>
+                    <label for="filtre-select" class="block text-lg font-medium text-gray-700">Trier par</label>
                     <select id="filtre-select"
-                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
+                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
                         <option value="price-desc">Prix décroissant</option>
                         <option value="price-asc">Prix croissant</option>
                         <option value="name-asc">Nom (A - Z)</option>
@@ -179,95 +170,176 @@
                 </div>
             </div>
 
+            <div id="vide"
+                class="hidden rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-center text-lg font-medium text-yellow-800">
+                🔍 Aucune plante ne correspond à votre recherche.
+            </div>
+
+
+            <div id="plants-skeleton" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div role="status"
+                    class="w-full rounded-xl border border-gray-200 bg-white p-4 shadow-xs animate-pulse md:p-6">
+                    <div class="flex h-48 w-full items-center justify-center rounded-lg bg-gray-200 mb-4 sm:mb-6">
+
+                        <span class="sr-only">Loading...</span>
+                        <svg class="h-11 w-11 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
+                                d="M10 3v4a1 1 0 0 1-1 1H5m14-4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1ZM9 12h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm5.697 2.395v-.733l1.269-1.219v2.984l-1.268-1.032Z" />
+                        </svg>
+                    </div>
+                    <div class="h-2.5 w-48 rounded-full bg-gray-200 mb-4"></div>
+                    <div class="h-2 rounded-full bg-gray-200 mb-2.5"></div>
+                    <div class="h-2 rounded-full bg-gray-200 mb-2.5"></div>
+                    <div class="h-2 rounded-full bg-gray-200"></div>
+                    <div class="mt-4 flex items-center">
+
+                        <div>
+                            <div class="h-2.5 w-32 rounded-full bg-gray-200 mb-2"></div>
+                            <div class="h-2 w-48 rounded-full bg-gray-200"></div>
+                        </div>
+                    </div>
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div role="status"
+                    class="w-full rounded-xl border border-gray-200 bg-white p-4 shadow-xs animate-pulse md:p-6">
+                    <div class="flex h-48 w-full items-center justify-center rounded-lg bg-gray-200 mb-4 sm:mb-6">
+                        <svg class="h-11 w-11 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
+                                d="M10 3v4a1 1 0 0 1-1 1H5m14-4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1ZM9 12h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm5.697 2.395v-.733l1.269-1.219v2.984l-1.268-1.032Z" />
+                        </svg>
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <div class="h-2.5 w-48 rounded-full bg-gray-200 mb-4"></div>
+                    <div class="h-2 rounded-full bg-gray-200 mb-2.5"></div>
+                    <div class="h-2 rounded-full bg-gray-200 mb-2.5"></div>
+                    <div class="h-2 rounded-full bg-gray-200"></div>
+                    <div class="mt-4 flex items-center">
+
+                        <div>
+                            <div class="h-2.5 w-32 rounded-full bg-gray-200 mb-2"></div>
+                            <div class="h-2 w-48 rounded-full bg-gray-200"></div>
+                        </div>
+                    </div>
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div role="status"
+                    class="w-full rounded-xl border border-gray-200 bg-white p-4 shadow-xs animate-pulse md:p-6">
+                    <div class="flex h-48 w-full items-center justify-center rounded-lg bg-gray-200 mb-4 sm:mb-6">
+
+                        <span class="sr-only">Loading...</span>
+                        <svg class="h-11 w-11 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
+                                d="M10 3v4a1 1 0 0 1-1 1H5m14-4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1ZM9 12h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm5.697 2.395v-.733l1.269-1.219v2.984l-1.268-1.032Z" />
+                        </svg>
+                    </div>
+                    <div class="h-2.5 w-48 rounded-full bg-gray-200 mb-4"></div>
+                    <div class="h-2 rounded-full bg-gray-200 mb-2.5"></div>
+                    <div class="h-2 rounded-full bg-gray-200 mb-2.5"></div>
+                    <div class="h-2 rounded-full bg-gray-200"></div>
+                    <div class="mt-4 flex items-center">
+
+                        <div>
+                            <div class="h-2.5 w-32 rounded-full bg-gray-200 mb-2"></div>
+                            <div class="h-2 w-48 rounded-full bg-gray-200"></div>
+                        </div>
+                    </div>
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+
+
             <div id="plants-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
         </section>
     </main>
 
     <dialog id="plant-dialog" class="m-auto w-full max-w-xl rounded-xl border border-gray-200 bg-white p-0 shadow-lg">
         <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-            <h2 class="text-lg font-bold text-gray-900">Ajouter une plante</h2>
+            <h2 class="text-2xl font-bold text-gray-900">Ajouter une plante</h2>
             <button type="button" id="btnferm-dialog" aria-label="Fermer la fenêtre"
-                class="rounded-lg px-2.5 py-1 text-sm font-medium text-gray-600 hover:bg-gray-100"> ✕
+                class="rounded-lg px-2.5 py-1 text-lg font-medium text-gray-600 hover:bg-gray-100"> ✕
             </button>
         </div>
 
         <form id="plant-form" class="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
             <input type="hidden" id="plant-id" name="id">
             <div>
-                <label for="nom-plante" class="block text-sm font-medium text-gray-700">Nom commun *</label>
+                <label for="nom-plante" class="block text-lg font-medium text-gray-700">Nom commun *</label>
                 <input id="nom-plante" name="nom-plante" type="text" placeholder="Ex. Menthe Verte"
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div>
-                <label for="scientific-nom" class="block text-sm font-medium text-gray-700">Nom scientifique *</label>
+                <label for="scientific-nom" class="block text-lg font-medium text-gray-700">Nom scientifique *</label>
                 <input id="scientific-nom" name="scientificName" type="text" placeholder="Ex. Mentha spicata"
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none" />
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none" />
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div>
-                <label for="category" class="block text-sm font-medium text-gray-700">Catégorie *</label>
+                <label for="category" class="block text-lg font-medium text-gray-700">Catégorie *</label>
                 <select id="category" name="category"
-                    class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
+                    class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
                     <option value="">Choisir...</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
                 </select>
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div>
-                <label for="exposure" class="block text-sm font-medium text-gray-700">Exposition *</label>
+                <label for="exposure" class="block text-lg font-medium text-gray-700">Exposition *</label>
                 <input id="exposure" name="exposure" type="text" placeholder="Ex. Plein soleil"
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div>
-                <label for="quantity" class="block text-sm font-medium text-gray-700">Quantité *</label>
+                <label for="quantity" class="block text-lg font-medium text-gray-700">Quantité *</label>
                 <input id="quantity" name="quantity" type="number" placeholder="Ex. 8"
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
 
             <div>
-                <label for="watering" class="block text-sm font-medium text-gray-700">Arrosage</label>
+                <label for="watering" class="block text-lg font-medium text-gray-700">Arrosage</label>
                 <select id="watering" name="watering"
-                    class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-gray-600 focus:outline-none">
+                    class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-gray-600 focus:outline-none">
                     <option value="">Choisir...</option>
                     <option value="Faible">Faible</option>
                     <option value="Modéré">Modéré</option>
                     <option value="Fréquent">Fréquent</option>
                 </select>
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div>
-                <label for="prix" class="block text-sm font-medium text-gray-700">Prix unitaire (DH) *</label>
+                <label for="prix" class="block text-lg font-medium text-gray-700">Prix unitaire (DH) *</label>
                 <input id="prix" name="priceDh" type="number" placeholder="Ex. 15"
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div class="sm:col-span-2">
-                <label for="image-url" class="block text-sm font-medium text-gray-700">URL image (optionnelle)</label>
+                <label for="image-url" class="block text-lg font-medium text-gray-700">URL image (optionnelle)</label>
                 <input id="image-url" name="imageUrl" type="url" placeholder="https://..."
-                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-                <p class="mt-1 min-h-4 text-xs text-red-600 hidden"></p>
+                    class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-lg text-gray-900 focus:border-green-700 focus:outline-none">
+                <p class="mt-1 min-h-4 text-base text-red-600 hidden"></p>
             </div>
 
             <div class="flex justify-end gap-2 pt-2 sm:col-span-2">
                 <button type="button" id="cancel-dialog-btn"
-                    class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                    class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-lg font-medium text-gray-700 hover:bg-gray-100">
                     Annuler
                 </button>
                 <button type="submit" id="btn-dialog-submit"
-                    class="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800">
+                    class="rounded-lg bg-green-700 px-4 py-2 text-lg font-medium text-white hover:bg-green-800">
                     Enregistrer
                 </button>
             </div>
